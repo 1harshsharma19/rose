@@ -26,7 +26,7 @@ const SPOT_START = 20.2;
 const SPOT_DUR = 1.9;
 const SPOT_END = SPOT_START + SPOT_LANGS.length * SPOT_DUR;
 const ROSE_END = 20.0; // rose animation is fully settled by here
-const DURATION = 35.0;
+const DURATION = SPOT_END + 10.0;
 
 const QS = new URLSearchParams(location.search);
 const RENDER_MODE = QS.has("render");
@@ -240,7 +240,7 @@ async function init() {
     camera.lookAt(lookAt);
 
     composer.render();
-    updateUI(t, snap, DURATION, { spot: spotInfo, quote: smooth(SPOT_END + 1.0, SPOT_END + 2.4, t) });
+    updateUI(t, snap, DURATION, { spot: spotInfo, quote: smooth(SPOT_END + 1.0, SPOT_END + 4.0, t) });
   }
 
   window.renderAt = renderAt;
@@ -426,7 +426,7 @@ async function init() {
       } else controls.update();
 
       if (focus) focus.mesh.material.opacity = Math.min(1, focus.mesh.material.opacity + dt * 2.5);
-      quoteFade = Math.max(0, quoteFade - dt * 0.8);
+      quoteFade = Math.max(0, quoteFade - dt * 0.25);
       setFov(fovAt(DURATION));
       composer.render();
       updateUI(DURATION, settledSnap, DURATION, {
